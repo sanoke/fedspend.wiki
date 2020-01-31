@@ -1,0 +1,36 @@
+The different datasets that were combined for this project are hosted by several different websites. The goal is to save them all directly to to [AWS S3](https://aws.amazon.com/s3/). However S3 cannot initiate downloads from a website; the website (for example, the federal government site [www.usaspending.gov](http://www.usaspending.gov)) would have to become a client and initiate the upload. 
+
+Since this is not possible, the next best option is to download via EC2 and upload into S3. 
+
+Note that S3 buckets exist outside of the VPC so the concepts of security groups, etc don't apply. 
+
+## Federal Spending Data
+1. Create an appropriately-sized S3 bucket.
+    - Check the [source website](https://files.usaspending.gov/database_download) for the size of the complete PostgreSQL Dump Archive file.
+2. Create an [IAM role](https://console.aws.amazon.com/iam/home) to give an EC2 instance permission to read and write from S3 buckets. Use the 'AmazonS3FullAccess' policy. 
+2. Create an EC2 instance to initiate the download. 
+   - Remember to attach a volume that's large enough to hold the archive file. 
+   - Make sure that the instance has an outbound security rule that allows external downloads. 
+   - Remember to attach the IAM role that will allow the instance read/write access to S3 buckets.
+3. SSH into the EC2 instance.
+    - If you get an error like `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!`, which can happen when you change the instance associated with an Elastic IP, delete the offending line in the specified credential file and try again.
+
+4. Install AWS CLI.
+```bash
+# update the package list
+sudo apt update
+
+# install pip 
+sudo apt install awscli
+```
+
+4. Use `wget` to fetch the file:
+```bash
+wget https://files.usaspending.gov/database_download/usaspending-db_20200110.zip
+```
+5. Move a copy of the zipped file to S3 using an AWS CLI command ([complete instructions](https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html#using-s3-commands-managing-objects)).
+```bash
+# general syntax is 
+# aws s3 cp <source> s3://my-bucket/
+aws s3 cp usaspending-db_20200110.zip s3://sanoke-insight-fedspend-projectdata/
+```
