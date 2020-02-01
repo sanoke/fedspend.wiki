@@ -114,7 +114,7 @@ Refer to [guidance](https://files.usaspending.gov/database_download/usaspending-
 pg_restore --list usaspending-db_20200110 | \ 
    sed '/MATERIALIZED VIEW DATA/D' > restore.list
 
-# the command below takes several hours to complete
+# the command below takes 5.3 hours to complete
 pg_restore --jobs 32 --dbname postgresql://root:'password123'@localhost:5432/root \ 
   --verbose --exit-on-error --use-list restore.list usaspending-db_20200110
 
