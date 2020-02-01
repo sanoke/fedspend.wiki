@@ -22,6 +22,7 @@ Create a [security group](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec
 |Custom TCP Rule | TCP | 8080 | _&lt; your IP &gt;_ | access Spark admin UI |
 |All traffic | all | all | sg-xxx _(security group ID)_ | for node X to talk to node Y |
 |Custom TCP Rule | TCP | 7077 | _&lt; your IP &gt;_ | Spark port |
+|Custom TCP Rule | TCP | 4040 | _&lt; your IP &gt;_ | Spark context web UI |
 | SSH | TCP | 22 | _&lt; your IP &gt;_ | SSH into machine |
 
 
