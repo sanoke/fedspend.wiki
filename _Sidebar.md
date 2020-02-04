@@ -1,7 +1,7 @@
 ## Contents
 
 ### Setting up
-* [Retrieving Data](/sanoke/fedspend/wiki/Setting-up:-Retrieving-Data) 
+* [Retrieving data](/sanoke/fedspend/wiki/Setting-up:-Retrieving-data) 
 * [Spark cluster](/sanoke/fedspend/wiki/Setting-up:-Spark-cluster)
 * [PostgreSQL](/sanoke/fedspend/wiki/Setting-up:-PostgreSQL)
 * [CockroachDB](/sanoke/fedspend/wiki/Setting-up:-CockroachDB)
