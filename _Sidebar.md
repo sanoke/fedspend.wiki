@@ -9,5 +9,6 @@
 * [Connecting it all](/sanoke/fedspend/wiki/Connecting-it-all)
 
 ### Data pipeline
+* [Ingesting data](/sanoke/fedspend/wiki/Data-pipeline:-Ingesting-data)
 
 ### UI
