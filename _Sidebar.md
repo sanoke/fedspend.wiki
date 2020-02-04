@@ -12,3 +12,5 @@
 * [Ingesting data](/sanoke/fedspend/wiki/Data-pipeline:-Ingesting-data)
 
 ### UI
+* [Building with Flask 🔨](/sanoke/fedspend/wiki/UI:-Building-out-UI-with-Flask)
+* [Connecting to CockroachDB](/sanoke/fedspend/wiki/UI:-Building-out-UI-with-Flask)
