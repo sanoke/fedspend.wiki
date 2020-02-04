@@ -38,7 +38,7 @@ sudo -u postgres /usr/bin/psql
 Once `psql` is running, and add superuser privileges to `root`. 
 ```sql
 -- run the following commands using psql
-ALTER USER root WITH ENCRYPTED PASSWORD 'password123'; 
+ALTER USER root WITH ENCRYPTED PASSWORD '<enter-password>'; 
 GRANT ALL PRIVILEGES ON DATABASE root TO root ; 
 ALTER USER root WITH SUPERUSER CREATEDB CREATEROLE;
 -- check the list of users and permissions
