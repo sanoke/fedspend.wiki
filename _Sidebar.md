@@ -6,6 +6,7 @@
 * [PostgreSQL](/sanoke/fedspend/wiki/Setting-up:-PostgreSQL)
 * [CockroachDB](/sanoke/fedspend/wiki/Setting-up:-CockroachDB)
 * [Flask](/sanoke/fedspend/wiki/Setting-Up:-Flask)
+* [Connecting it all](/sanoke/fedspend/wiki/Connecting-it-all)
 
 ### Data pipeline
 
