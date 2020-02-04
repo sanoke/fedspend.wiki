@@ -1,12 +1,14 @@
-The Spark cluster for this project consists of 1 master node and 4 worker nodes (i.e., 5 AWS EC2 instances). 
+The Spark cluster for this project consists of 1 master node and 8 worker nodes (i.e., 9 AWS EC2 instances). 
 Before starting with this setup, it was helpful to create a personal list of cluster nodes' public* and private IPs for personal reference.
 
 |Name|Instances|Description|Resource
 |---|---|---|---|
-|1 Master | [m5.xlarge](https://aws.amazon.com/ec2/instance-types/m5/) | Handles resource allocation | 4 vCPUs, 16GB memory, 30GB storage
-|4 Workers | [m5.xlarge](https://aws.amazon.com/ec2/instance-types/m5/) | Run executors that do the work | 4 vCPUs, 16GB memory, 200GB storage (per node)
+|1 Master | [m5.4xlarge](https://aws.amazon.com/ec2/instance-types/m5/) | Handles resource allocation | 16 vCPUs, 64GB memory, 8GB storage
+|4 Workers | [m5.2xlarge](https://aws.amazon.com/ec2/instance-types/m5/) | Run executors that do the work | 8 vCPUs, 32GB memory, 16GB storage (per node)
 
 These notes largely follow [this](https://blog.insightdatascience.com/simply-install-spark-cluster-mode-341843a52b88) great tutorial, with adjustments to my particular computing architecture.
+
+_[Note] My [PostgreSQL database setup](/sanoke/fedspend/wiki/Setting-up:-PostgreSQL) occurred on this same instance, with an additional volume added._
 
 ## 1 - Security
 Create a [security group](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html#creating-security-group) for the cluster, and add all nodes to the group. The security settings should  
@@ -74,7 +76,7 @@ tar xvf spark-2.4.4-bin-hadoop2.7.tgz
 sudo mv spark-2.4.4-bin-hadoop2.7/ /usr/local/spark 
 
 # edit the file `~/.bash_profile` and add the following text: 
-# export PATH=/usr/local/spark/bin:$PATH 
+export PATH=/usr/local/spark/bin:$PATH 
 
 # load the new configuration
 source ~/.bash_profile
@@ -125,7 +127,7 @@ tar xvf spark-2.4.4-bin-hadoop2.7.tgz 
 sudo mv spark-2.4.4-bin-hadoop2.7/ /usr/local/spark
 
 # edit the file `~/.bash_profile` and add the following text: 
-# export PATH=/usr/local/spark/bin:$PATH 
+export PATH=/usr/local/spark/bin:$PATH 
 
 # load the new configuration
 source ~/.bash_profile
@@ -138,11 +140,13 @@ source ~/.bash_profile
 cp /usr/local/spark/conf/spark-env.sh.template /usr/local/spark/conf/spark-env.sh
 ```
   * Find out where Java is installed. I used `update-alternatives --config java` to find the installation path, and removed the `/bin/java` part.
-  * Specify where Java is installed and the master node's private IP address within `/usr/local/spark/conf/spark-env.sh`, by adding the following code.
+  * Specify where Java is installed, the master node's private IP address, and our preference for Python 3 within `/usr/local/spark/conf/spark-env.sh` by adding the following statements.
 ```bash
 # add the following to conf/spark-env.sh 
 export SPARK_MASTER_HOST=<master-privateIP>
 export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre
+export PYSPARK_PYTHON=/usr/bin/python3
+export PYSPARK_DRIVER_PYTHON=/usr/bin/python3
 ```
 
 2. Specify the private IPs of the worker nodes, by listing them within `/usr/local/spark/conf/slaves`.
@@ -152,6 +156,10 @@ export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre
 <worker-2-privateIP>
 <worker-3-privateIP>
 <worker-4-privateIP>
+<worker-5-privateIP>
+<worker-6-privateIP>
+<worker-7-privateIP>
+<worker-8-privateIP>
 ```
 
 ## 5 - Start the cluster
