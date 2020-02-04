@@ -124,7 +124,7 @@ cockroach sql --certs-dir=certs --host=<load balancer IP>
 
 2. [Create a username and password](https://www.cockroachlabs.com/docs/stable/create-user.html) for other users) for an account that will access the Admin UI.
 ```sql
-CREATE USER admin WITH PASSWORD 'password123';
+CREATE USER admin WITH PASSWORD '<your-password>';
 ```
 
 3. Open the Admin UI with a web browser and log in!
