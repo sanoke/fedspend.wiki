@@ -6,6 +6,8 @@ The following steps were completed on an [m5.4xlarge](https://aws.amazon.com/ec2
 - 16 vCPUs and 64 GB memory (needed to speed up `pg_restore` process from days to hours)
 - 8GB storage and an additional 1TB volume attached and [manually mounted](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html). 
 
+_[Note] My [Spark master setup](https://github.com/sanoke/fedspend/wiki/Setting-up:-Spark-cluster) occurred on this same instance._
+
 
 ## 1 - Install PostgreSQL
 ```bash 
