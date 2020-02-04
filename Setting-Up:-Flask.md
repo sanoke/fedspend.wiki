@@ -54,4 +54,4 @@ Remember to do this anytime there's a change to the Flask app!
 sudo apachectl restart
 ```
 
-*[Hint] If the webpage is rendering weird, can check the error log at `/var/log/apache2/error.log`. 
+*[Hint] If the webpage is rendering weird, can check the error log at `/var/log/apache2/error.log`.*
