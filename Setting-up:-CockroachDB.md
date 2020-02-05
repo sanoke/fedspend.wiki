@@ -79,9 +79,9 @@ We'll be using the AWS [load balancing service](https://docs.aws.amazon.com/elas
 1. Open the EC2 console and select _Load balancers_. 
 2. Click the button _Create Load Balancer_ on the left. 
 3. Create a _Network Load Balancer_.
-   - Select a name for the balancer.
+   - Select a name for the balancer, and add a listener on port 26257.
    - Under the 'Availability Zones' section, select the same VPC and subnet as the one containing the instances.
-   - In _Step 3: Configure Routing_, select any name for the target group. The _Health checks protocol_ should be HTTP port 8080 with path `/health?ready=1`.
+   - In _Step 3: Configure Routing_, select any name for the target group and that they'll receive communication on port 25267. The _Health checks protocol_ should be HTTP port 8080 with path `/health?ready=1`.
    - In _Step 4: Register Targets_, register instances with the target group just created, specifying port 26257.
 
 Make a note of the [IP of the load balancer](https://aws.amazon.com/premiumsupport/knowledge-center/elb-find-load-balancer-IP/).
