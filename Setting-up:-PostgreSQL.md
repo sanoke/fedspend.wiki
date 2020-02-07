@@ -72,3 +72,4 @@ nano /etc/postgresql/10/main/postgresql.conf
 # turn postgresql back on
 service postgresql start
 ```
+_[Note] If we've stopped the instance running PostgreSQL, on restart we must remount the extra volume and restart the `postgresql` service.
