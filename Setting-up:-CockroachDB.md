@@ -74,17 +74,15 @@ chronyc tracking
 ## 5 - Set up load balancing
 We'll be using the AWS [load balancing service](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/create-network-load-balancer.html) to distribute client traffic across nodes.
 
-[TO DO] Why LB uses so many IP addresses?
-
 1. Open the EC2 console and select _Load balancers_. 
 2. Click the button _Create Load Balancer_ on the left. 
 3. Create a _Network Load Balancer_.
-   - Select a name for the balancer, and add a listener on port 26257.
+   - Select a name for the balancer, and add a TCP listener on port 26257.
    - Under the 'Availability Zones' section, select the same VPC and subnet as the one containing the instances.
    - In _Step 3: Configure Routing_, select any name for the target group and that they'll receive communication on port 25267. The _Health checks protocol_ should be HTTP port 8080 with path `/health?ready=1`.
    - In _Step 4: Register Targets_, register instances with the target group just created, specifying port 26257.
 
-Make a note of the [IP of the load balancer](https://aws.amazon.com/premiumsupport/knowledge-center/elb-find-load-balancer-IP/).
+Make a note of the [private IP of the load balancer](https://aws.amazon.com/premiumsupport/knowledge-center/elb-find-load-balancer-IP/).
 
 ## 6 - Generate certificates and keys 
 Generation is done locally, then the files transferred to each instance. Below is an outline, the full [certificate process](https://www.cockroachlabs.com/docs/stable/deploy-cockroachdb-on-aws.html#step-5-generate-certificates) is available elsewhere.
