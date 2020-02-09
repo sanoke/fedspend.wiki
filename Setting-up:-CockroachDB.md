@@ -18,8 +18,8 @@ cp -i cockroach-v19.2.2.darwin-10.9-amd64/cockroach /usr/local/bin
 
 ## 2 - Launch cluster instances
 
-Launch 4 EC2 instances, each 
-- [m5.xlarge](https://aws.amazon.com/ec2/instance-types/m5/) (4 vCPUs and 16GB memory)
+Launch 3 EC2 instances, each 
+- [r5a.xlarge](https://aws.amazon.com/ec2/instance-types/r5/) (2 vCPUs and 16GB memory)
 - running Ubuntu 
 - with 750GB root volume
 - with an Elastic IP
