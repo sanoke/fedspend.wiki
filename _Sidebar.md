@@ -9,8 +9,9 @@
 * [Connecting it all](/sanoke/fedspend/wiki/Connecting-it-all)
 
 ### Data pipeline
-* [Ingesting data](/sanoke/fedspend/wiki/Data-pipeline:-Ingesting-data)
+* [Ingestion](/sanoke/fedspend/wiki/Data-pipeline:-Ingesting-data)
+* [Migration](/sanoke/fedspend/wiki/Data-pipeline:-Migration)
+* [Analytic Tables](/sanoke/fedspend/wiki/Data-pipeline:-Analytic-tables)
 
 ### UI
-* [Building with Flask 🔨](/sanoke/fedspend/wiki/UI:-Building-out-UI-with-Flask)
-* [Connecting to CockroachDB](/sanoke/fedspend/wiki/UI:-Building-out-UI-with-Flask)
+* [Building with Flask and Apache Server](/sanoke/fedspend/wiki/UI:-Building-out-UI)
