@@ -13,4 +13,4 @@
 * [Analytic Tables](/sanoke/fedspend/wiki/Data-pipeline:-Analytic-tables)
 
 ### UI
-* [Building with Flask and Apache Server](/sanoke/fedspend/wiki/UI:-Building-out-UI)
+* [Building with Flask and Apache Server](/sanoke/fedspend/wiki/UI:-Building-out-UI-with-Flask)
