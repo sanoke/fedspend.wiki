@@ -60,4 +60,38 @@ We can log into `psql` to view a list of the loaded tables using `\dt`, or downl
 - [Connection] Use the same login information as in the `pg_restore` commands above
 - [SSH Tunnel] Set up SSH tunneling using the same information used to SSH via command line
 - Once connected, view tables using the Object Explorer on the left, selecting 
-_root > Schemas > Public > Tables_ under the name of the server you just created (`FedSpendData`). 
+_root > Schemas > Public > Tables_ under the name of the server you just created (`FedSpendData`).
+
+
+## Historical Legislator Data
+These data were read in as a [JSON file](https://theunitedstates.io/congress-legislators/legislators-current.json) and parsed into lists in PySpark; these lists were later assembled into a DataFame for use in joins. 
+
+Unfortunately I used `for` loops here, although with more time I could have figured out an implementation with list comprehensions. 
+```python
+# read in the JSON file, parse into lists
+# NOTE manually placed JSON on each worker
+lc = spark.read.option('multiline','true').json('legislators-current.json').collect()
+firstName = []
+lastName  = []
+typeOfRep = []
+party     = []
+state     = []
+district  = []
+year      = []
+# for every legislator...
+for l in lc:
+    # ...and every term...
+    for t in l['terms']:
+        y = 0
+        term_length = int(t['end'][0:4]) - int(t['start'][0:4])
+        # ...and for each year in the term
+        while y <= term_length:
+            firstName.append(l['name']['first'])
+            lastName.append(l['name']['last'])
+            typeOfRep.append(t['type'])
+            party.append(t['party'])
+            state.append(t['state'])
+            district.append(t['district'])
+            year.append(int(t['start'][0:4]) + y)
+            y += 1
+```
