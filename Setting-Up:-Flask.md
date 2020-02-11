@@ -40,3 +40,16 @@ Finally, initialize WSGI.
 ```bash
 sudo a2enmod wsgi
 ```
+
+## 4 - Write app script and restart webserver
+The web interface is a Flask app served with Apache Server via a WSGI. The app itself is very standard, with 
+1. a Python script translating user input into its corresponding SQL query and retrieving the results
+2. a single HTML file that displays the results in a plot
+
+The plot is rendered with JavaScript ([Chart.js](https://www.chartjs.org)) and website styled with the [Bootstrap](https://www.getbootstrap.com) CSS library.
+
+After any edits to the app or webpage, I needed to restart the server to see the changes. 
+```bash
+sudo apachectl restart
+```
+*[Hint] If the webpage is rendering weird, can check the error log at `/var/log/apache2/error.log`.*
