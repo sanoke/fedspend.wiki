@@ -38,4 +38,5 @@ aws s3 cp usaspending-db_20200110.zip s3://sanoke-insight-fedspend-projectdata/
 ## Historical Legislator Data
 Datasets containing information about 
 > members of the United States Congress (1789-Present), congressional committees (1973-Present), committee membership (current only), and presidents and vice presidents of the United States 
+
 are provided as a community resource in the [unitedstates/congress-legislators](https://github.com/unitedstates/congress-legislators) GitHub repo. 
