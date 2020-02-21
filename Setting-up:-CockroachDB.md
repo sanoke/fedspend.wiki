@@ -24,6 +24,8 @@ Launch 4 EC2 instances, each
 - with 750GB root volume
 - with an Elastic IP
 
+Note that the instances also require a lot of CPU use for writing, so a [compute optimized](https://aws.amazon.com/ec2/instance-types/#Compute_Optimized) instance may be an option.
+
 
 ## 3 - Create a security group and add instances to it
 
