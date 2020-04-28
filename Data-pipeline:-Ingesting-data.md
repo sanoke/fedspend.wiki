@@ -95,3 +95,8 @@ for l in lc:
             year.append(int(t['start'][0:4]) + y)
             y += 1
 ```
+
+## Congressional District Population Sizes
+The US Census publishes data disaggregated on the most common social, economic, housing, and demographic characteristics; each of the four ACS tables [published](https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/1_year_data_profiles/Congressional_District/) are on one of these axes.
+
+I selected the file ([DP05.csv](https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/1_year_data_profiles/Congressional_District/DP05.csv)) associated with demographic characteristics (sex, age) and aggregated up to get the total population by congressional district.
