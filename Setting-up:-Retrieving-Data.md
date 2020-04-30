@@ -47,4 +47,4 @@ The US Census publishes data disaggregated on the most common social, economic, 
 I selected the file ([DP05.csv](https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/1_year_data_profiles/Congressional_District/DP05.csv), [README](https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/README_2018_FTP_Archives.pdf)) associated with demographic characteristics (sex, age) and aggregated up to get the 2018 total population by congressional district. State abbreviations downloaded from a simple dataset found [online](https://worldpopulationreview.com/states/state-abbreviations/).
 
 ## Congressional District Income and Tax
-Income and tax data disaggregated by congressional district are made available by the [IRS](https://www.irs.gov/statistics/soi-tax-stats-data-by-congressional-district). The data used for this app are from income earned in 2017 (and reported in 2018).
+Individual income and tax data disaggregated by congressional district are made available by the [IRS](https://www.irs.gov/statistics/soi-tax-stats-data-by-congressional-district). The data used for this app are from income earned in 2017 (and reported in 2018).
