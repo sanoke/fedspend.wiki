@@ -47,4 +47,8 @@ The US Census publishes data disaggregated on the most common social, economic, 
 I selected the file ([DP05.csv](https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/1_year_data_profiles/Congressional_District/DP05.csv), [README](https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/README_2018_FTP_Archives.pdf)) associated with demographic characteristics (sex, age) and aggregated up to get the 2018 total population by congressional district. State abbreviations downloaded from a simple dataset found [online](https://worldpopulationreview.com/states/state-abbreviations/).
 
 ## Congressional District Income and Tax
-Individual income and tax data disaggregated by congressional district are made available by the [IRS](https://www.irs.gov/statistics/soi-tax-stats-data-by-congressional-district). The data used for this app are from income earned in 2017 (and reported in 2018).
+Individual income and tax data disaggregated by congressional district are made available by the [IRS](https://www.irs.gov/statistics/soi-tax-stats-data-by-congressional-district). The data used for this app are from income earned in 2017 (and reported in 2018). The particular quantities used are defined below. 
+- [A02650] **Total income amount** Form 1040:22 / 1040A:15 / 1040EZ:4
+- [A04800] **Taxable income amount** Form 1040:43 / 1040A:27 / 1040EZ:6
+- [A06500] **Income tax amount**  Form 1040:56, also includes data from Form 1040A and 1040EZ filers. This is the tax due for income earned in 2017 (excluding some special cases). 
+- [A11900] **Total overpayments amount** Form 1040:75 / 1040A:47 / 1040EZ:13a. This amount is typically referred to as a 'tax return'. 
