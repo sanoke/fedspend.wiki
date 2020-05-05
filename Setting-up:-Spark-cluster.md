@@ -4,7 +4,7 @@ Before starting with this setup, it was helpful to create a personal list of clu
 |Name|Instances|Description|Resource
 |---|---|---|---|
 |1 Master | [m5.4xlarge](https://aws.amazon.com/ec2/instance-types/m5/) | Handles resource allocation | 16 vCPUs, 64GB memory, 8GB storage
-|4 Workers | [m5.2xlarge](https://aws.amazon.com/ec2/instance-types/m5/) | Run executors that do the work | 8 vCPUs, 32GB memory, 16GB storage (per node)
+|8 Workers | [m5.2xlarge](https://aws.amazon.com/ec2/instance-types/m5/) | Run executors that do the work | 8 vCPUs, 32GB memory, 16GB storage (per node)
 
 These notes largely follow [this](https://blog.insightdatascience.com/simply-install-spark-cluster-mode-341843a52b88) great tutorial, with adjustments to my particular computing architecture.
 
